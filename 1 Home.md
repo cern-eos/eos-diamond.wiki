@@ -1,1 +1,1 @@
-Welcome to the EOS Diamond Bundle wiki!
+Welcome to the EOS Diamond Bundle WIKI!
