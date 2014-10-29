@@ -72,6 +72,7 @@ Configure the interface to RADOS
 ###################################################################
 radososs.config /etc/ceph/ceph-diamond.conf
 
+# this limits additionally the maximum file size to 1000 MB !!!
 radososs.datapools /:diamond-data:1000
 radososs.metadatapools /:diamond-metadata
 
@@ -141,6 +142,7 @@ ofs.tpc pgm /usr/bin/xrdcp
 ###################################################################
 radososs.config /etc/ceph/ceph-diamond.conf
 
+# this limits additionally the maximum file size to 1000 MB !!!
 radososs.datapools /:diamond-data:1000
 radososs.metadatapools /:diamond-metadata
 
