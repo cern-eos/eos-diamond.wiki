@@ -1,1 +1,88 @@
 ## Setting XrootD configuration files
+
+### Modify /etc/sysconfig/xrootd to include:
+```
+XROOTD_DIAMOND_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/xrootd-diamond.cfg -k fifo"
+export LD_LIBRARY_PATH=/opt/ceph-80.1/lib64/:$LD_LIBRARY_PATH
+```
+### Create /etc/xrootd/xrootd-diamond.cfg
+Copy the template file /etc/xrootd/xrootd-standalone.cfg to /etc/xrootd/xrootd-diamond.cfg
+
+Modify as shown in the following! 
+Remark: you can just use the attached config file if you keep the proposed CEPH id and pool names)
+
+```
+all.export /
+
+all.adminpath /var/spool/xrootd
+all.pidpath /var/run/xrootd
+
+**ofs.authorize 1**
+**ofs.authlib /usr/lib64/libAuthChangeFsUid.so**
+
+xrootd.seclib libXrdSec.so
+xrootd.async off nosf
+```
+
+Enable detailed tracing:
+```
+###################################################################
+# for production comment out the trace options (too much logging)
+###################################################################
+ofs.trace all debug 
+
+xrd.sched mint 512 maxt 512 idle 64
+```
+
+Configure the security moduls
+```
+###################################################################
+# modify the security according to your needs
+###################################################################
+# UNIX authentication
+sec.protocol unix
+# KRB authentication
+sec.protocol krb5 host/<host>@CERN.CH
+# GSI authentication
+sec.protocol gsi -crl:0 -cert:/etc/xrootd/pub.pem -key:/etc/xrootd/priv.pem -gridmap:/etc/grid-security/grid-mapfile -d:0 -gmapopt:2 -vomsat:1 -moninfo:1 
+
+# for admin operations bind unix to localhost
+sec.protbind localhost.localdomain unix
+sec.protbind localhost unix
+
+# for 'normal users' bind krb5+gsi protocols
+sec.protbind * only krb5 gsi
+sec.protbind localhost only unix
+```
+
+Configure third party copy (xrdcp is not used, it is part of the plug-in, but needed to configure)
+```
+ofs.tpc pgm /usr/bin/xrdcp
+```
+
+Configure the interface to RADOS
+```
+###################################################################
+# configure the rados connection
+###################################################################
+radososs.config /etc/ceph/ceph-diamond.conf
+
+radososs.datapools /:diamond-data:1000
+radososs.metadatapools /:diamond-metadata
+
+# set the CEPH account to use
+radososs.user diamond
+```
+Configure HTTP(S) access
+```
+###################################################################
+# configure HTTP(S) access (if wanted, otherwise comment with '#')
+###################################################################
+if exec xrootd
+ xrd.protocol XrdHttp /usr/lib64/libXrdHttp.so.1
+fi
+
+http.cert /etc/xrootd/pub.pem
+http.key /etc/xrootd/priv.pem
+http.cadir /etc/grid-security/certificates
+```
