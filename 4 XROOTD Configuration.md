@@ -60,11 +60,6 @@ sec.protbind * only krb5 gsi
 sec.protbind localhost only unix
 ```
 
-Configure third party copy (xrdcp is not used, it is part of the plug-in, but needed to configure)
-```
-ofs.tpc pgm /usr/bin/xrdcp
-```
-
 Configure the interface to RADOS
 ```
 ###################################################################
@@ -81,7 +76,7 @@ radososs.metadatapools /:diamond-metadata
 # set the CEPH account to use
 radososs.user diamond
 ```
-Configure HTTP(S) access
+Configure HTTP(S) access:
 ```
 ###################################################################
 # configure HTTP(S) access (if wanted, otherwise comment with '#')
@@ -93,6 +88,15 @@ fi
 http.cert /etc/xrootd/pub.pem
 http.key /etc/xrootd/priv.pem
 http.cadir /etc/grid-security/certificates
+```
+Configing Diamond functionality (checksumming & third party copy):
+```
+###################################################################
+# configure DIAMOND features (checksumming + third party copy)
+###################################################################
+xrootd.chksum adler32
+ofs.tpc pgm /usr/bin/xrdcp
+xrootd.fslib /usr/lib64/libdiamond_ofs.so
 ```
 
 ### Default Config File /etc/xrootd/xrootd-diamond.cfg
@@ -162,4 +166,11 @@ fi
 http.cert /etc/xrootd/pub.pem
 http.key /etc/xrootd/priv.pem
 http.cadir /etc/grid-security/certificates
+
+###################################################################
+# configure DIAMOND features (checksumming + third party copy)
+###################################################################
+ofs.tpc pgm /usr/bin/xrdcp
+xrootd.chksum adler32
+xrootd.fslib /usr/lib64/libdiamond_ofs.so
 ```
