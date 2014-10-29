@@ -1,13 +1,11 @@
 Welcome to the eos-diamond WIKI pages!
 
-Links:
+Topics:
 
-[1 HOME](/)
+[YUM Installation](2-YUM-Installation)
 
-[2 YUM Installation](2-YUM-Installation)
+[CEPH Configuration](3-CEPH-Configuration)
 
-[3 CEPH Configuration](3-CEPH-Configuration)
+[XROOTD Configuration](4-XROOTD-Configuration)
 
-[4 XROOTD Configuration](4-XROOTD-Configuration)
-
-[5 Start and Test](5-Start-and-Test)
+[Start and Test](5-Start-and-Test)
