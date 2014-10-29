@@ -13,7 +13,7 @@ You need to create a CEPH keyring for ID **diamond**. You can also create one ID
 [client.diamond]
     key = <your-key>
     caps mon = "allow r"
-    caps osd = "allow x, allow rwx pool=diamond-atlas-metadata, allow rwx pool=diamond-atlas-data"
+    caps osd = "allow x, allow rwx pool=diamond-metadata, allow rwx pool=diamond-data"
 ```
 
 ### Set ownership to XRootD 
