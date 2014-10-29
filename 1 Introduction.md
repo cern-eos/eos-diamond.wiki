@@ -1,5 +1,3 @@
-**Welcome to the EOS Diamond Bundle WIKI pages!**
-
 This pages will describe how to configure a **Diamond XRootD gateway** in front of a **CEPH RADOS** instance.
 
 There are two deployment scenarios:
