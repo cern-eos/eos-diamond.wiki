@@ -2,6 +2,7 @@
 
 ### Modify /etc/sysconfig/xrootd to include:
 ```
+XROOTD_INSTANCES="diamond"
 XROOTD_DIAMOND_OPTIONS="-l /var/log/xrootd/xrootd.log -c /etc/xrootd/xrootd-diamond.cfg -k fifo"
 export LD_LIBRARY_PATH=/opt/ceph-80.1/lib64/:$LD_LIBRARY_PATH
 ```
