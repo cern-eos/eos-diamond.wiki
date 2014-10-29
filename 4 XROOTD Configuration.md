@@ -22,8 +22,8 @@ all.export /
 all.adminpath /var/spool/xrootd
 all.pidpath /var/run/xrootd
 
-**ofs.authorize 1**
-**ofs.authlib /usr/lib64/libAuthChangeFsUid.so**
+ofs.authorize 1
+ofs.authlib /usr/lib64/libAuthChangeFsUid.so
 
 xrootd.seclib libXrdSec.so
 xrootd.async off nosf
@@ -103,8 +103,8 @@ all.export /
 all.adminpath /var/spool/xrootd
 all.pidpath /var/run/xrootd
 
-**ofs.authorize 1**
-**ofs.authlib /usr/lib64/libAuthChangeFsUid.so**
+ofs.authorize 1
+ofs.authlib /usr/lib64/libAuthChangeFsUid.so
 
 xrootd.seclib libXrdSec.so
 xrootd.async off nosf
