@@ -70,6 +70,8 @@ Configure the interface to RADOS
 ###################################################################
 # configure the rados connection
 ###################################################################
+ofs.osslib /usr/lib64/libRadosOss.so
+
 radososs.config /etc/ceph/ceph-diamond.conf
 
 # this limits additionally the maximum file size to 1000 MB !!!
@@ -140,6 +142,7 @@ ofs.tpc pgm /usr/bin/xrdcp
 ###################################################################
 # configure the rados connection
 ###################################################################
+ofs.osslib /usr/lib64/libRadosOss.so
 radososs.config /etc/ceph/ceph-diamond.conf
 
 # this limits additionally the maximum file size to 1000 MB !!!
