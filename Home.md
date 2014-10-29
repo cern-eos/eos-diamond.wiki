@@ -1,1 +1,1 @@
-Welcome to the eos-diamond wiki!
+Welcome to the eos-diamond WIKI pages!
