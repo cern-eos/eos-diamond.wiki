@@ -14,4 +14,4 @@ You can configure the XRootD gateways to use a dedicated CEPH id and ideally a p
 - /cms can map to the pool diamon-cms-data/diamond-cms-metadata
 ...
 
- This will become clear in the configuration pages.
+This will become clear in the configuration pages.
