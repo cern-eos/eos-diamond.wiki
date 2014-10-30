@@ -1,7 +1,8 @@
 ## Installation of the EOS Diamond Bundle
 ### Setting up the CERN YUM repository
 Create the file `/etc/yum.repos.d/diamond.repo `
-```[eos-diamond]
+```
+[eos-diamond]
 name=EOS Diamond Bundle
 baseurl=http://eos.cern.ch/rpms/eos-diamond/slc-6-x86_64/
 gpgcheck=0
