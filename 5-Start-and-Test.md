@@ -49,7 +49,14 @@ URL = https://<gateway>//atlas/myfile
 ```
 
 ### Browse the namespace
+```
 xrdfs localhost ls [-l] /atlas/
+```
+```
+### Upload files with non-default object chunking (default is 128M at time of writing) e.g. 16M objects:
+xrdcp /tmp/myfile "root://<gateway>>//atlas/myfile?diamond.stripe=16M"
+```
+
 
 
 
