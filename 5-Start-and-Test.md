@@ -48,7 +48,7 @@ URL = http://<gateway>//atlas/myfile
 URL = https://<gateway>//atlas/myfile
 ```
 
-### Browser the namespace
+### Browse the namespace
 xrdfs localhost ls [-l] /atlas/
 
 
