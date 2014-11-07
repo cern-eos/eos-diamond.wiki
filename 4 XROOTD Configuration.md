@@ -75,6 +75,9 @@ radososs.metadatapools /:diamond-metadata
 
 # set the CEPH account to use
 radososs.user diamond
+
+# set the default stripe size
+radososs.stripe 134217728
 ```
 Configure HTTP(S) access:
 ```
@@ -155,6 +158,9 @@ radososs.metadatapools /:diamond-metadata
 
 # set the CEPH account to use
 radososs.user diamond
+
+# set the default stripe size
+radososs.stripe 134217728
 
 ###################################################################
 # configure HTTP(S) access (if wanted, otherwise comment with '#')
