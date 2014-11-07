@@ -9,6 +9,11 @@ gpgcheck=0
 enabled=1
 ```
 ### Install required packages
+There is a meta package grabbing all bundles files which can be installed likeL
+```
+yum install -y eos-diamond
+```
+The individual packages can be explicitly installed via:
 ```
 yum install -y xrootd4 radosfs librados2opt xrootd-diamond-ofs xrootd-rados-oss xrootd-auth-change-uid
 ```
