@@ -99,7 +99,7 @@ Configing Diamond functionality (checksumming & third party copy):
 ###################################################################
 xrootd.chksum adler32
 ofs.tpc pgm /usr/bin/xrdcp
-xrootd.fslib /usr/lib64/libdiamond_ofs.so
+xrootd.fslib -2 /usr/lib64/libdiamond_ofs.so
 ```
 
 ### Default Config File /etc/xrootd/xrootd-diamond.cfg
@@ -178,5 +178,5 @@ http.cadir /etc/grid-security/certificates
 ###################################################################
 ofs.tpc pgm /usr/bin/xrdcp
 xrootd.chksum adler32
-xrootd.fslib /usr/lib64/libdiamond_ofs.so
+xrootd.fslib -2 /usr/lib64/libdiamond_ofs.so
 ```
